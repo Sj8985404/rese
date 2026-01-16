@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>// 1. Initialize the state
+let count = 0;
+
+// 2. Create the Display (where the number lives)
+const display = document.createElement('h1');
+display.innerText = count;
+display.style.fontSize = '64px';
+display.style.fontFamily = 'Arial, sans-serif';
+display.style.margin = '20px';
+
+// 3. Create a Container for buttons (to keep them organized)
+const controls = document.createElement('div');
+
+// 4. Function to create buttons easily
+function createButton(label, color, action) {
+    const btn = document.createElement('button');
+    btn.innerText = label;
+    
+    // Style the button
+    btn.style.padding = '10px 20px';
+    btn.style.margin = '5px';
+    btn.style.fontSize = '16px';
+    btn.style.cursor = 'pointer';
+    btn.style.backgroundColor = color;
+    btn.style.color = 'white';
+    btn.style.border = 'none';
+    btn.style.borderRadius = '5px';
+
+    // Add the click logic
+    btn.addEventListener('click', action);
+    
+    return btn;
+}
+
+// 5. Define the Button Actions
+const increase = () => {
+    count++;
+    display.innerText = count;
+};
+
+const decrease = () => {
+    count--;
+    display.innerText = count;
+};
+
+const reset = () => {
+    count = 0;
+    display.innerText = count;
+};
+
+// 6. Create and Add buttons to the container
+const plusBtn = createButton('Increase', '#4CAF50', increase);
+const minusBtn = createButton('Decrease', '#f44336', decrease);
+const resetBtn = createButton('Reset', '#2196F3', reset);
+
+controls.append(minusBtn, resetBtn, plusBtn);
+
+// 7. Inject everything into the HTML Body
+document.body.style.textAlign = 'center';
+document.body.append(display, controls);</script>
+</body>
+</html>

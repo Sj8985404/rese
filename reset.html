@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter App</title>
+    <style>
+        /* CSS to style our elements */
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin-top: 50px;
+        }
+
+        #number-display {
+            font-size: 80px;  /* Makes the number big */
+            margin: 20px 0;   /* Space above and below the number */
+            color: #2a1b1b;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            border-radius: 3px
+        ;
+            color: white;
+        }
+
+        .btn-inc { background-color: #087221; }
+        .btn-dec { background-color: #e8162b; }
+        .btn-res { background-color: #09344a; }
+        
+        button:hover { opacity: 0; }
+    </style>
+</head>
+<body>
+
+    <p>Here you can increase, decrease or reset the numbers</p>
+    
+    <div id="number-display">0</div>
+
+    <script>
+        let count = 0;
+
+        // 1. Target the display div
+        const display = document.getElementById('number-display');
+
+        // 2. Create Increase Button
+        const btnInc = document.createElement('button');
+        btnInc.innerText = 'Increase';
+        btnInc.className = 'btn-inc'; // Assign CSS class
+        btnInc.onclick = () => {
+            count++;
+            display.innerText = count; // Only updates the display div
+        };
+
+        // 3. Create Decrease Button
+        const btnDec = document.createElement('button');
+        btnDec.innerText = 'Decrease';
+        btnDec.className = 'btn-dec';
+        btnDec.onclick = () => {
+            count--;
+            display.innerText = count;
+        };
+
+        // 4. Create Reset Button
+        const btnRes = document.createElement('button');
+        btnRes.innerText = 'Reset';
+        btnRes.className = 'btn-res';
+        btnRes.onclick = () => {
+            count = 0;
+            display.innerText = count;
+        };
+
+        // 5. Append buttons to the body
+        document.body.appendChild(btnDec);
+        document.body.appendChild(btnRes);
+        document.body.appendChild(btnInc);
+    </script>
+    <p>Made in India with <span role="img" aria-label="love" style="color:#ff3366; font-size:20px;">❤</span></p>
+</body>
+</html>
